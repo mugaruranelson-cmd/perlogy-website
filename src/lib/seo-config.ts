@@ -5,6 +5,11 @@ export const SEO = {
   // ── Site identity ──────────────────────────────
   siteName:      'Perlogy Technologies',
   siteUrl:       'https://www.perlogy.co.ke',
+  alternateDomains: [
+    'https://perlogy.africa',
+    'https://www.perlogy.africa',
+    'https://perlogy.co.ke',
+  ],
   locale:        'en_KE',
   twitterHandle: '@perlogyT',
 
@@ -24,8 +29,9 @@ export const SEO = {
 
   // ── Company details (structured data) ──────────
   company: {
-    name:        'Perlogy Technologies LLC',
-    legalName:   'Perlogy Technologies LLC',
+    name:          'Perlogy Technologies LLC',
+    legalName:     'Perlogy Technologies LLC',
+    alternateName: ['Perlogy', 'Perlogy Africa', 'Perlogy Technologies', 'Perlogy Kenya'],
     description:
       'ProAV and ICT distribution company serving English-speaking Africa ' +
       'through authorised partnerships with LG Electronics and Unilumin, ' +
@@ -41,6 +47,10 @@ export const SEO = {
     },
     logo:          'https://www.perlogy.co.ke/perlogy_logo.svg',
     socialProfiles: [
+      'https://perlogy.africa',
+      'https://www.perlogy.africa',
+      'https://perlogy.co.ke',
+      'https://www.perlogy.co.ke',
       'https://www.linkedin.com/company/perlogy/',
       'https://x.com/perlogyT',
       'https://www.facebook.com/PerlogyTechnologies',
@@ -66,6 +76,19 @@ export const SEO = {
 export function buildCanonical(path: string): string {
   const cleanPath = path === '/' ? '' : path.replace(/\/$/, '')
   return `${SEO.siteUrl}${cleanPath}`
+}
+
+// ── Helper: build alternates (hreflang) ─────────
+export function buildAlternates(path: string) {
+  const cleanPath = path === '/' ? '' : path.replace(/\/$/, '')
+  return {
+    canonical: `${SEO.siteUrl}${cleanPath}`,
+    languages: {
+      en: `${SEO.siteUrl}${cleanPath}`,
+      fr: `${SEO.siteUrl}/fr${cleanPath}`,
+      'x-default': `${SEO.siteUrl}${cleanPath}`,
+    },
+  }
 }
 
 // ── Helper: build page title ─────────────────────

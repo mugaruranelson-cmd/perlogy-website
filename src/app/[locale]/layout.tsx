@@ -100,6 +100,7 @@ const organizationSchema = {
   '@id':        `${SEO.siteUrl}/#organization`,
   name:         SEO.company.name,
   legalName:    SEO.company.legalName,
+  alternateName: SEO.company.alternateName,
   url:          SEO.siteUrl,
   logo: {
     '@type': 'ImageObject',
@@ -136,7 +137,7 @@ const organizationSchema = {
     email:              SEO.company.email,
     contactType:        'customer service',
     areaServed:         SEO.company.areaServed,
-    availableLanguage:  ['English'],
+    availableLanguage:  ['English', 'French'],
   },
   areaServed: SEO.company.areaServed.map((country) => ({
     '@type': 'Country',
@@ -185,7 +186,7 @@ export default async function RootLayout({
         <NextIntlClientProvider messages={messages}>
           <Navbar />
           <FloatingWhatsApp />
-          <main className="flex-1 pt-[106px]">{children}</main>
+          <main className="flex-1 pt-[58px]">{children}</main>
           <Footer />
           <StructuredData data={organizationSchema} />
         </NextIntlClientProvider>

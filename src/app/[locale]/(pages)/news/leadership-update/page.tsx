@@ -1,3 +1,21 @@
+import type { Metadata } from 'next'
+import { buildAlternates, buildCanonical, buildTitle } from '@/lib/seo-config'
+import { StructuredData } from '@/components/seo/StructuredData'
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: buildTitle('Leadership Update | Perlogy Technologies'),
+    description:
+      'Official leadership announcement and corporate update from Perlogy Technologies LLC.',
+    alternates: buildAlternates('/news/leadership-update'),
+    openGraph: {
+      title: 'Leadership Update | Perlogy Technologies',
+      description: 'Official corporate update from Perlogy Technologies LLC.',
+      url: buildCanonical('/news/leadership-update'),
+    },
+  }
+}
+
 import React from "react";
 import { useTranslations } from "next-intl";
 

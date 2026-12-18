@@ -10,7 +10,7 @@ import { BrandsHero } from '@/components/brands/BrandsHero'
 import { BrandsStatsBar } from '@/components/brands/BrandsStatsBar'
 import { useTranslations } from 'next-intl'
 
-import { buildCanonical, SEO } from '@/lib/seo-config'
+import { buildCanonical, buildAlternates, SEO } from '@/lib/seo-config'
 import { StructuredData } from '@/components/seo/StructuredData'
 
 import { getTranslations } from 'next-intl/server';
@@ -23,6 +23,13 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   return {
     title: buildTitle(t('brands.title')),
     description: t('brands.description'),
+    alternates: buildAlternates('/brands'),
+    openGraph: {
+      title: buildTitle(t('brands.title')),
+      description: t('brands.description'),
+      url: buildCanonical('/brands'),
+      images: [{ url: '/opengraph-image.png', width: 1200, height: 630 }],
+    },
   };
 }
 

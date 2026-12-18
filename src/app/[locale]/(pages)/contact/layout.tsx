@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { buildCanonical, SEO } from '@/lib/seo-config'
+import { buildAlternates, buildCanonical, SEO } from '@/lib/seo-config'
 import { StructuredData } from '@/components/seo/StructuredData'
-
 import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -12,7 +11,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   return {
     title: t('contact.title'),
     description: t('contact.description'),
-    alternates: { canonical: buildCanonical('/contact') },
+    alternates: buildAlternates('/contact'),
     openGraph: {
       title: t('contact.title'),
       description: t('contact.description'),

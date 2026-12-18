@@ -4,6 +4,6 @@ import {routing} from './i18n/routing';
 export default createMiddleware(routing);
  
 export const config = {
-  // Match only internationalized pathnames
-  matcher: ['/', '/(fr|en)/:path*', '/((?!_next|_vercel|.*\\..*).*)']
+  // Match only internationalized pathnames (exclude api, admin, Next internals, and static files)
+  matcher: ['/', '/(fr|en)/:path*', '/((?!api|admin|_next|_vercel|.*\\..*).*)']
 };

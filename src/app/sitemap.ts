@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 import { SEO } from '@/lib/seo-config'
 import { getAllCaseStudies } from '@/lib/case-studies-data'
 
-const SITE_LAST_UPDATED = new Date('2026-04-06')
+const SITE_LAST_UPDATED = new Date('2026-09-07')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SEO.siteUrl
@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/brands', freq: 'monthly', priority: 0.9 },
     { path: '/partners', freq: 'monthly', priority: 0.9 },
     { path: '/resources/case-studies', freq: 'weekly', priority: 0.9 },
+    { path: '/resources/case-studies/embassy-nairobi', freq: 'monthly', priority: 0.9 },
+    { path: '/news/leadership-update', freq: 'monthly', priority: 0.8 },
     { path: '/solutions/hospitality', freq: 'monthly', priority: 0.8 },
     { path: '/solutions/digital-signage', freq: 'monthly', priority: 0.8 },
     { path: '/solutions/airports', freq: 'monthly', priority: 0.7 },
@@ -38,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       languages: {
         en: enUrl,
         fr: frUrl,
+        'x-default': enUrl,
       },
     }
 
